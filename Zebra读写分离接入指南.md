@@ -1,7 +1,7 @@
-## 1.介绍
+# 1.介绍
 GroupDataSource是Zebra提供的读写分离数据源，主要提供主从分离, 就近路由，端到端监控等功能。
 如果你还不理解读写分离的概念，请参考Zebra[读写分离介绍]()。
-## 2.前提准备
+# 2.前提准备
 数据新建完毕后，在src/main/resources目录下创建数据库的配置文件(zebra抽象为jdbcRef，并根据jdbcRef找到数据库相关配置，访问数据库)，文件名必须以jdbcRef.properties格式命名，例如jdbcRef="sample.ds.v2",那么创建sample.ds.v2.properties配置文件
 ```
 zebra-ut.zebra.pool.type=tomcat-jdbc
@@ -44,8 +44,8 @@ ds.db3.jdbc.password=
 ds.db3.jdbc.tag=puma,dw
 ds.db3.jdbc.properties=
 ```
-## 3.使用说明
-### 3.1 第一步：添加依赖
+# 3.使用说明
+## 3.1 第一步：添加依赖
 目前的最新版本为2.9.1，并配合数据监控组件zebra-ds-monitor-client一起使用
 ```
 <dependency>
@@ -60,9 +60,9 @@ ds.db3.jdbc.properties=
 	<version>${version}</version>
 </dependency>
 ```
-### 3.2 第二步：添加连接池配置
+## 3.2 第二步：添加连接池配置
 zebra目前支持的数据源有c3p0，tomcat-jdbc，druid，hikaricp, dbcp和dbcp2。zebra使用的配置是基于c3p0的，zebra会自动把c3p0的连接池配置转化成其他类型的连接池配置，对于不能转的配置，zebra会自动给默认值。
-#### 基本参数
+### 基本参数
 ```
 <bean id="dataSource" class="com.dianping.zebra.group.jdbc.GroupDataSource" init-method="init" destroy-method="close">
     <!-- 必配。指定唯一确定数据库的key-->
@@ -79,9 +79,9 @@ zebra目前支持的数据源有c3p0，tomcat-jdbc，druid，hikaricp, dbcp和db
     <property name="checkoutTimeout" value="1000" />
 </bean>
 ```
-#### 全部参数列表
+### 全部参数列表
 很多时候，zebra提供的默认连接池参数对业务已经足够使用了，但如果不能够覆盖业务的特殊场景，也能够支持业务按照需要定制底层连接池参数，具体请参考：[Zebra读写分离属性列表]()
-#### 代码中直接使用Zebra
+### 代码中直接使用Zebra
 如果业务不是在Spring环境中使用zebra的，也可以通过以下代码进行初始化
 ```
 GroupDataSource dataSource = new GroupDataSource("jdbcRef");
@@ -96,7 +96,7 @@ Connection conn = dataSource.getConnection();
 //Must destory datasource if not use 
 dataSource.close();
 ```
-#### SpringBoot接入Zebra
+### SpringBoot接入Zebra
 本案例介绍：springboot 1.5.9、zebra-api 2.10.3、zebra-dao 0.2.9如何进行整合。
 
 注意：业界ORM框架mybatis提供了mybatis-spring-boot-starter，以便于mybatis与springboot的整合。由于zebra-dao对mybatis进行了封装，这个starter已经无法起作用，因此这里并不使用。
@@ -248,3 +248,5 @@ public class ZebraSpringbootTest {
 ```
 UserEntity [id=1, name=朱浩, tel=15216716460, email=hao.zhu@dianping.com, alias=hao.zhu, role=1, updateTime=Thu Mar 22 21:45:38 CST 2018]
 ```
+## 3.3 第三步：添加监控配置
+接入了CAT监控后，就可以查看SQL的性能等指标。CAT需要的配置有：在Java项目的 src/main/resources/META-INF目录下，新建一个文件app.properties , 该文件的内容就只有一行:    app.name=${appkey}
