@@ -248,5 +248,76 @@ public class ZebraSpringbootTest {
 ```
 UserEntity [id=1, name=朱浩, tel=15216716460, email=hao.zhu@dianping.com, alias=hao.zhu, role=1, updateTime=Thu Mar 22 21:45:38 CST 2018]
 ```
+### 注意事项
+**1.jdbcurl参数**
+
+如果需要额外的参数比如zeroDateTimeBehavior=convertToNull或者其他参数，可以通过以下方式修改"extraJdbcUrlParams"参数进行设置或者甚至是覆盖；
+
+如果有大事务或者大查询会超过60s的，请也覆盖掉socketTimeout=60000这个参数。
+```
+<bean id="dataSource" class="com.dianping.zebra.group.jdbc.GroupDataSource" init-method="init" destroy-method="close">
+    <!--添加额外的jdbc url的参数，已param1=value1¶m2=value2的方式注入-->
+	<property name="extraJdbcUrlParams" value="param1=value1&amp;param2=value2" /> 
+</bean>
+```
+配置方法参见: zebra读写分离属性列表 中搜索 “extraJdbcUrlParams” 部分内容。
+
+**2.utf8mb4支持**
+
+A1: 检查连接mysql的版本 如果是mysql5.7或mysqlserver的collation_server为utf8_general_ci, 将mysql-connector-java升级到5.1.33及以上版本后可以直接支持。
+
+A2: 一般情况下，用户在使用这个参数时，都是设置编码方式："set names utf8mb4"。
+
+要求mysql-connector-java要在5.1.20以上。poolType不能是c3p0，其他的类型都能支持。 推荐使用最新版本。
+
+### 其他功能说明
+**1.强制走主从库**
+
+Zebra的GroupDataSource是一个读写分离的数据源，根据业务场景有时会有sql强制走(主/从)库的需求。
+
+Zebra提供了不同粒度的强制走主库及数据源粒度的强制走从库逻辑。
+
+**强制走主库逻辑优先级：** 整个数据源走主库 > 事务 = SQL Hint > api方式
+
+- **事务**：在事务中的所有操作均会路由到主库进行操作。
+- **单个SQL走主库**：使用SQL Hint的方式，SQL前加入Zebra的强制走主Hint /*+zebra:w*/,  使用后该SQL会强制路由到主库
+```
+/*+zebra:w*/select * from test
+```
+或者
+```
+/*master*/select * from test
+```
+- **单次请求所有SQL走主库**：使用Zebra提供的一套API 从调用API到清理标记过程中的所有SQL均会走主库
+```
+/**   
+* 使用本地的context来设置走主库，该方式只会影响本应用内本次请求的所有sql走主库，不会影响到pigeon后端服务。  
+* 调用过该方法后，一定要在请求的末尾调用clearLocalContext进行清理操作。   
+* 优先级比forceMasterInPiegonContext低。   
+*/
+ZebraForceMasterHelper.forceMasterInLocalContext();
+xxxDao.insert();
+xxxDao.select();
+/**   
+* 配合forceMasterInLocalContext进行使用，在请求的末尾调用该方法，对LocalContext进行清理。  
+*/
+ZebraForceMasterHelper.clearLocalContext();
+```
+- **整个数据源走主库**：一般情况下，除非对主从延迟要求很高，一般应用不建议使用该配置
+```
+<bean id="writeDs" class="com.dianping.zebra.group.jdbc.GroupDataSource" init-method="init">
+    <property name="jdbcRef" value="testjdbcref" /> 
+    <property name="routerType" value="master-only" /><!-- 只走写库，如需使用请升级到2.8.3版本以上 -->
+</bean>
+```
+- **整个数据源走从库：**
+```
+<bean id="writeDs" class="com.dianping.zebra.group.jdbc.GroupDataSource" init-method="init">
+    <property name="jdbcRef" value="testjdbcref" /> 
+    <property name="routerType" value="slave-only" />
+</bean>
+```
+这里需要解释一下，这里的读库并不一定是真的读库，而是数据库配置中配置有读流量的库，这个流量也**可能在主库**上
 ## 3.3 第三步：添加监控配置
 接入了CAT监控后，就可以查看SQL的性能等指标。CAT需要的配置有：在Java项目的 src/main/resources/META-INF目录下，新建一个文件app.properties , 该文件的内容就只有一行:    app.name=${appkey}
+
