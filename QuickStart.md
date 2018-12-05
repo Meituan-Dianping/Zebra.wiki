@@ -1,7 +1,7 @@
-#快速开始
+# 快速开始
 
-##Before Start
-###项目内模块说明
+## Before Start
+### 项目内模块说明
 - zebra-api（核心） : 除了监控外，几乎zebra所有核心功能，如读写分离、分库分表、就近路由、流量控制  
 - zebra-cat-client（可选）: 提供端到端的监控，将监控信息上报到[CAT监控平台](https://github.com/dianping/cat)    
 - zebra-dao(可选)：对mybatis的轻量级封装，兼容mybatis原有的功能，并额外提供了异步化接口、分页插件、多数据源等功能  
@@ -12,13 +12,13 @@
 - [Zebra读写分离介绍](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E8%AF%BB%E5%86%99%E5%88%86%E7%A6%BB%E4%BB%8B%E7%BB%8D)  
 - [Zebra分库分表介绍](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E4%BB%8B%E7%BB%8D)
 
-##使用
-###1.客户端接入
-####环境
+## 使用
+### 1.客户端接入
+#### 环境
 - Java 7及以上版本  推荐使用java7版本  
 - Maven 3及以上  
 
-####源码构建
+#### 源码构建
 ```
 1. git clone https://github.com/dianping/zebra.git 
 2. cd zebra  
@@ -41,7 +41,7 @@
 </repositories>
 ```
 
-####引入依赖
+#### 引入依赖
 使用Maven构建项目,需添加如下依赖
 ```
 <!--核心依赖：数据源-->
@@ -66,7 +66,7 @@
 </dependency>
 ```
 
-####接入
+#### 接入
 1.读写分离接入
 [Zebra读写分离接入指南](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E8%AF%BB%E5%86%99%E5%88%86%E7%A6%BB%E6%8E%A5%E5%85%A5)
 
@@ -78,8 +78,8 @@
 [zebra-dao接入指南](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra-dao%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)
 
 
-###1.2管理平台部署
-####环境
+### 1.2管理平台部署
+#### 环境
 - Maven 3及以上  
 - Java 8，管理平台使用jdk8版本  
 - Linux 2.6以及之上，线上服务端部署请使用Linux环境，Mac以及Windows环境可以作为开发环境，美团点评内部CentOS 6.5  
@@ -87,7 +87,7 @@
 - J2EE容器建议使用tomcat，建议使用推荐版本7.x.  
 - Npm 6.x. 版本 测试使用版本6.4.1
 
-####tomcat参数调整
+#### tomcat参数调整
 修改中文乱码: tomcat conf 目录下 server.xml
 ```
 <Connector port="8080" protocol="HTTP/1.1"
@@ -96,7 +96,7 @@
 <!-- 增加  URIEncoding="utf-8"  -->  
 ```
 
-####前端打包
+#### 前端打包
 开发模式:  
 测试环境前端的请求会映射到8081端口上 需要后台服务使用8081端口
 测试环境运行前端页面
@@ -115,7 +115,7 @@
 ####建库建表
 - [zebra管理平台库表结构及配置说明](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E7%AE%A1%E7%90%86%E5%B9%B3%E5%8F%B0%E5%BA%93%E8%A1%A8%E7%BB%93%E6%9E%84%E5%8F%8A%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
 
-####后端部署
+#### 后端部署
 ```
 1. cd zebra/zebra-admin-web
 2. mvn clean package -DskipTests
@@ -123,6 +123,6 @@
 打包完成后将打好的war包放入tomcat的webapps目录下 启动tomcat
 
 
-##2.demo及管理平台使用
+## 2.demo及管理平台使用
 - [zebra-sample说明](https://github.com/Meituan-Dianping/Zebra/wiki/ZebraSample%E7%A4%BA%E4%BE%8B%E8%AF%B4%E6%98%8E)  
 - [zebra管理平台使用](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E7%AE%A1%E7%90%86%E5%B9%B3%E5%8F%B0%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
