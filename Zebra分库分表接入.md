@@ -157,7 +157,7 @@ RuleEngineBaseImpl extends RuleEngineBase{
 ```
 简单的说，ShardDataSource在进行路由时会根据库和表的路由规则计算出一个索引（注意：这里是索引，不是后缀），然后拿这个索引到库和表的链表中寻找对应下标的物理库和物理表，在进行表的路由时，最终算的是某个确定的库上的第几个表，因此在tbRule的配置里，计算结果是根据dbRule找中的某个库中的某个表的索引。例如当uid = 17时，#uid#%8=1，(#uid#).intdiv(8)%16=2，所以会路由到welife1的表welife_users18中。
 了解了ShardDataSource路由的原理后，我们就可以很容易的根据需求定制路由规则，具体可以参考[分库分表规则原理及自定义配置](https://github.com/Meituan-Dianping/Zebra/wiki/%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E8%A7%84%E5%88%99%E5%8E%9F%E7%90%86%E5%8F%8A%E8%87%AA%E5%AE%9A%E4%B9%89%E9%85%8D%E7%BD%AE)。
-注意：如果使用shardByMonth及shardById等内置range分表函数配置略有不同，但基本原理类似，可以参考[按时间或Id范围分表的内置函数]()。
+注意：如果使用shardByMonth及shardById等内置range分表函数配置略有不同，但基本原理类似，可以参考[Range方式分片](https://github.com/Meituan-Dianping/Zebra/wiki/%E5%9F%BA%E4%BA%8ERange%E7%9A%84%E5%88%86%E7%89%87%E6%96%B9%E5%BC%8F)。
 
 ## 4.3 分库分表的Join
 一般情况下，分库分表后，就不能再和单表一样进行Join了，目前zebra支持以下两种情况的Join。
@@ -208,8 +208,6 @@ a. DataSource配置：
 注意：分库的数据源可以使用GroupDatasource或SingleDataSource，dataSourcePool中key必须为小写且全局唯一。
 
 b. 规则配置 (router-rule.xml) 
-规则配置可参考[分库分表规则原理及自定义配置、按时间或Id范围分表的内置函数]()等。
-
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <router-rule>  
