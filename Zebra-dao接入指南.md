@@ -9,7 +9,7 @@ mybatis-spring中文官方文档：http://www.mybatis.org/spring/zh/
 zebra-dao具备原生mybatis或者mybatis-spring的所有功能，其用法本质上就是mybatis的用法。
 此外，zebra-dao额外提供了：分页插件、异步化接口、多数据源等功能。
 
-## 2.为什么必须接入zebra-dao
+## 2.接入zebra-dao后有哪些变化
 假如使用了zebra-dao，cat中的SQL显示的是类名＋方法名；假如没有使用zebra-dao，cat中的SQL显示的是具体的sql语句。例如：
 **service1使用zebra-dao：**
 
