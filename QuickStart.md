@@ -112,7 +112,7 @@
 2.npm install //安装前端依赖
 3.npm run build //打包
 ```
-####建库建表
+#### 建库建表
 - [zebra管理平台库表结构及配置说明](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E7%AE%A1%E7%90%86%E5%B9%B3%E5%8F%B0%E5%BA%93%E8%A1%A8%E7%BB%93%E6%9E%84%E5%8F%8A%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
 
 #### 后端部署
