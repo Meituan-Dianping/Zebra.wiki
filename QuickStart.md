@@ -72,7 +72,7 @@
 [Zebra读写分离接入指南](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E8%AF%BB%E5%86%99%E5%88%86%E7%A6%BB%E6%8E%A5%E5%85%A5)
 
 2.分库分表接入
-[如何选择合适的分片数及路由策略](./接入/如何选择合适的分表键、路由规则、分片数.md)
+[如何选择合适的分片数及路由策略](./接入/如何选择合适的分表键、路由规则、分片数.md)  
 [Zebra分库分表接入指南](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E6%8E%A5%E5%85%A5)
 
 3.dao及多数据源接入指南
