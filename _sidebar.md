@@ -7,7 +7,7 @@
 # 介绍
 - [Zebra介绍](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E4%BB%8B%E7%BB%8D)
 - [Zebra读写分离介绍](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E8%AF%BB%E5%86%99%E5%88%86%E7%A6%BB%E4%BB%8B%E7%BB%8D)
-- [Zebra分库分表介绍](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E8%AF%BB%E5%86%99%E5%88%86%E7%A6%BB%E4%BB%8B%E7%BB%8D)
+- [Zebra分库分表介绍](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E4%BB%8B%E7%BB%8D)
 
 # 接入
 ### 读写分离
