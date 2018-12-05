@@ -42,7 +42,7 @@ xml依赖
 </bean>
 ```
 
-###2.2 如何支持utf8mb4字符集
+### 2.2 如何支持utf8mb4字符集
 A1: 检查连接mysql的版本 如果是mysql5.7或mysqlserver的collation_server为utf8_general_ci, 将mysql-connector-java升级到5.1.33及以上版本后可以直接支持。
 
 A2: 一般情况下，业务方在使用这个参数时，都是设置编码方式："set names utf8mb4"。
@@ -55,7 +55,7 @@ A2: 一般情况下，业务方在使用这个参数时，都是设置编码方�
 </bean> 
 ```
 
-###2.3 如何支持在数据源上修改事务的隔离级别
+### 2.3 如何支持在数据源上修改事务的隔离级别
 A: 通过 connectionInitSql的方式设置， 整个数据源的生命周期内生效。
 
 ```xml
