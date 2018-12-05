@@ -1,7 +1,6 @@
 # Zebra管理平台库表结构及配置说明
 ## 数据库
 ### 建库
-sql
 ```
 create database zebra;
 ```
