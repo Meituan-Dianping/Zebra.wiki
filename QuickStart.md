@@ -42,7 +42,7 @@
 ```
 
 #### 引入依赖
-使用Maven构建项目,需添加如下依赖
+使用Maven构建项目,需添加如下依赖  
 依赖稳定版本请参考[Zebra版本更新记录](https://github.com/Meituan-Dianping/Zebra/wiki/ReleaseNote)
 ```
 <!--核心依赖：数据源-->
