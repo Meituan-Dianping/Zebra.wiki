@@ -386,7 +386,6 @@ ZebraForceMasterHelper.clearLocalContext();
 **2.路由策略**
 
 为了满足高可用的需求,mysql集群和业务服务器集群一般需要进行多机房/多中心部署,为此会产生跨机房/中心访问的问题。
-
 为了平衡跨机房/中心访问带来的延迟问题，需要应用机器能够优先访问部署在同一机房/中心的DB。
 
 示意图如下 这是一个同中心就近读取的例子：
@@ -398,8 +397,9 @@ zebra目前提供3种粒度的就行读取策略
 - **同地域优先：**应用访问DB时会优先选择同一个地域内的DB
 
 这里需要解释一下，这里的读库并不一定是真的读库，而是数据库配置中配置有读流量的库，这个流量也**可能在主库**上
+
 ## 3.3 第三步：添加监控配置
-接入了CAT监控后，就可以查看SQL的性能等指标。CAT需要的配置有：在Java项目的 src/main/resources/META-INF目录下，新建一个文件app.properties , 该文件的内容就只有一行:    app.name=${appkey}
+接入了CAT监控后，就可以查看SQL的性能等指标。
 
 ## 4.接入zebra-dao(可选)
 [zebra-dao接入指南](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra-dao%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)
