@@ -322,7 +322,7 @@ public class ZebraSpringbootTest {
 如果有大事务或者大查询会超过60s的，请也覆盖掉socketTimeout=60000这个参数。
 ```
 <bean id="dataSource" class="com.dianping.zebra.group.jdbc.GroupDataSource" init-method="init" destroy-method="close">
-    <!--添加额外的jdbc url的参数，已param1=value1¶m2=value2的方式注入-->
+    <!--添加额外的jdbc url的参数，已param1=value1&m2=value2的方式注入-->
 	<property name="extraJdbcUrlParams" value="param1=value1&amp;param2=value2" /> 
 </bean>
 ```
@@ -373,7 +373,7 @@ ZebraForceMasterHelper.clearLocalContext();
 ```
 <bean id="writeDs" class="com.dianping.zebra.group.jdbc.GroupDataSource" init-method="init">
     <property name="jdbcRef" value="testjdbcref" /> 
-    <property name="routerType" value="master-only" /><!-- 只走写库，如需使用请升级到2.8.3版本以上 -->
+    <property name="routerType" value="master-only" />
 </bean>
 ```
 - **整个数据源走从库：**
@@ -390,7 +390,7 @@ ZebraForceMasterHelper.clearLocalContext();
 为了平衡跨机房/中心访问带来的延迟问题，需要应用机器能够优先访问部署在同一机房/中心的DB。
 
 示意图如下 这是一个同中心就近读取的例子：
-![](../../image/zebra-group-router_strategy.png)
+![](./image/zebra-group-router_strategy.png)
 
 zebra目前提供3种粒度的就行读取策略
 - **同机房优先：**应用访问DB时会优先选择同一个机房内的DB，适合同机房内部署DB并且对网络延时高的应用。
