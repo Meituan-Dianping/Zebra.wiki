@@ -78,6 +78,9 @@
 3.dao及多数据源接入指南
 [zebra-dao接入指南](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra-dao%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)
 
+4.扩展功能
+Zebra对于配置中心和监控部分提供可扩展的Spi接口
+[ZebraSpi扩展说明](https://github.com/Meituan-Dianping/Zebra/wiki/ZebraSpi%E6%89%A9%E5%B1%95%E8%AF%B4%E6%98%8E)
 
 ### 1.2管理平台部署
 #### 环境
