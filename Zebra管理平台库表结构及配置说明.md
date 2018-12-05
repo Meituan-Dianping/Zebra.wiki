@@ -51,7 +51,7 @@ CREATE TABLE `ZookeeperConfig` (
 ```
 
 ## 配置中心配置格式说明
-读写分离配置格式
+读写分离配置格式  
 Key:
 ```
 zebra.group.${jdbcref}
@@ -77,7 +77,7 @@ Value:
 </groupConfig>
 ```
 
-单数据源配置格式
+单数据源配置格式  
 Key:
 ```
 zebra.ds.${dsName}
@@ -94,7 +94,7 @@ Value:
  </dsConfig>
 ```
 
-分库分表配置格式
+分库分表配置格式  
 Key:
 ```
 zebra.shard.${ruleName}
