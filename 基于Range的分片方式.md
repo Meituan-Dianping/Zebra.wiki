@@ -1,11 +1,11 @@
 ## 配置
 
-在使用range分表函数前先了解[ 分库分表规则原理及自定义配置]()及 [zebra dbIndexes及tbSuffix配置]()，range分表与普通规则基本原理相同，只是配置略有不同。根据range的分库分表(2.9.4及2.9.4以上)与原有的稍有不同，具体的规则的xml格式及在管理平台上配置后最后存储的格式其实如下：
+在使用range分表函数前先了解[ 分库分表规则原理及自定义配置](https://github.com/Meituan-Dianping/Zebra/wiki/%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E8%A7%84%E5%88%99%E5%8E%9F%E7%90%86%E5%8F%8A%E8%87%AA%E5%AE%9A%E4%B9%89%E9%85%8D%E7%BD%AE)，range分表与普通规则基本原理相同，只是配置略有不同。根据range的分库分表与原有的稍有不同，具体的规则的xml格式及在管理平台上配置后最后存储的格式其实如下：
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <router-rule>
-    <table-shard-rule table="TestTable" global="false" generatedPK="uid">
+    <table-shard-rule table="TestTable" global="false">
         <shard-dimension 
             <!--分表键createtime需要是Date或String-->
 						dbRule="shardByMonth(#createtime#, 'yyyy-MM-dd', '2010-01-10', '2013-12-20', 6, 2, 4, 0, 4)" 
