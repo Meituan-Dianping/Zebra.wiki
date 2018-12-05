@@ -30,7 +30,7 @@ zookeeper地址管理
 
 注册rulename, 填写完成后跳转到配置页面
 怎样配置请参考wiki  
-- [分库分表接入指南](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E6%8E%A5%E5%85%A5)
+[分库分表接入指南](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E6%8E%A5%E5%85%A5)
 ![](./image/shard-config.png)
 
 配置完成保存
