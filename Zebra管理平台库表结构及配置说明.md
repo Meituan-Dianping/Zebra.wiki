@@ -63,20 +63,17 @@ Value:
     <SingleConfig>
         <name>${jdbcref}-n1</name>
         <writeWeight>1</writeWeight>
-        <readWeight>0</readWeight>
-        <active>1</active>
+        <readWeight>1</readWeight>
     </SingleConfig>
     <SingleConfig>
         <name>${jdbcref}-n2</name>
-        <writeWeight>0</writeWeight>
+        <writeWeight>-1</writeWeight>
         <readWeight>1</readWeight>
-        <active>1</active>
     </SingleConfig>
     <SingleConfig>
         <name>${jdbcref}-n3</name>
-        <writeWeight>0</writeWeight>
+        <writeWeight>-1</writeWeight>
         <readWeight>1</readWeight>
-        <active>1</active>
     </SingleConfig>
 </groupConfig>
 ```
@@ -106,17 +103,15 @@ Value:
 ```xml
 <tableShardConfigs>
     <tableShardConfig>
-        <tableName>ZebraHaServerHeartbeat</tableName>
-        <global>false</global>
+        <tableName>tbName</tableName>
         <dimensionConfigs>
             <dimensionConfig>
                 <dbRule>#Id#.intdiv(8)%2</dbRule>
-                <dbIndexes>zebramigrate[0-1]</dbIndexes>
+                <dbIndexes>jdbcref[0-1]</dbIndexes>
                 <tbRule>#Id#%8</tbRule>
                 <tbSuffix>alldb:[0,15]</tbSuffix>
                 <tbSuffixZeroPadding>false</tbSuffixZeroPadding>
                 <isMaster>true</isMaster>
-                <needSync>false</needSync>
             </dimensionConfig>
         </dimensionConfigs>
     </tableShardConfig>
