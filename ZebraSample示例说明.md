@@ -121,4 +121,33 @@ GroupDataSourceSample是读写分离的示例
 ShardDataSourceSample是分库分表的示例    
 SingleDataSourceSample是单数据源示例  
 
+# 3.库表结构
+## 3.1建库
+```
+create database zebra;
+```
 
+### 3.2建表
+User表
+```
+CREATE TABLE `User` (
+  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `Name` varchar(32) DEFAULT NULL,
+  `Mis` varchar(20) NOT NULL ,
+  `Email` varchar(128) DEFAULT NULL,
+  `UpdateTime` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `CreateTime` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `IX_Mis` (`Mis`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
+
+Feed分表 表名为Feed0,Feed1,Feed2,Feed3
+```
+CREATE TABLE `Feed0` (
+  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `Uid` varchar(30) NOT NULL DEFAULT '',
+  `UpdateTime` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
