@@ -1,18 +1,14 @@
-##数据库
-
-###库名
-
-zebra
-
-```sql
+# Zebra管理平台库表结构及配置说明
+## 数据库
+### 建库
+sql
+```
 create database zebra;
 ```
 
-###表名
-
-JdbcRef
-
-```sql
+### 建表
+读写分离信息表
+```
 CREATE TABLE `Jdbcref` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `Jdbcref` varchar(128) NOT NULL DEFAULT '',
@@ -26,9 +22,8 @@ CREATE TABLE `Jdbcref` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 
-Shard
-
-```sql
+分库分表信息管理表
+```
 CREATE TABLE `Shard` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `RuleName` varchar(64) DEFAULT NULL,
@@ -42,9 +37,8 @@ CREATE TABLE `Shard` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 
-ZookeeperConfig
-
-```sql
+环境及Zookeeper管理表
+```
 CREATE TABLE `ZookeeperConfig` (
   `Id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `Host` varchar(64) DEFAULT NULL,
@@ -57,21 +51,14 @@ CREATE TABLE `ZookeeperConfig` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 
-## 配置中心
-
-### Zookeeper
-
+## 配置中心配置格式说明
 **读写分离**
-
 Key:
-
 ```
 zebra.group.${jdbcref}
 ```
-
 Value:
-
-```xml
+```
 <groupConfig>
     <SingleConfig>
         <name>${jdbcref}-n1</name>
@@ -95,14 +82,11 @@ Value:
 ```
 
 Key:
-
 ```
 zebra.ds.${dsName}
 ```
-
 Value:
-
-```xml
+```
  <dsConfig> 
     	<url>jdbc:mysql://127.0.0.1:3306/...</url>
     	<username>root</username>
@@ -114,15 +98,11 @@ Value:
 ```
 
 分库分表
-
 Key:
-
 ```
 zebra.shard.${ruleName}
 ```
-
 Value:
-
 ```xml
 <tableShardConfigs>
     <tableShardConfig>
