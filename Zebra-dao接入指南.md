@@ -11,11 +11,11 @@ zebra-dao具备原生mybatis或者mybatis-spring的所有功能，其用法本�
 
 ## 2.为什么必须接入zebra-dao
 假如使用了zebra-dao，cat中的SQL显示的是类名＋方法名；假如没有使用zebra-dao，cat中的SQL显示的是具体的sql语句。例如：
-**group-service使用zebra-dao：**
+**service1使用zebra-dao：**
 
 <img src="./image/zebra-dao-use-cat.png" width="100%" style="height:400px">
 
-**而在medis-web没有使用zebra-dao：**
+**而在service2中没有使用zebra-dao：**
 
 ![](./image/zebra-dao-unuse-cat.png)
 
