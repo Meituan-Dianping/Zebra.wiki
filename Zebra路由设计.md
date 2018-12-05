@@ -10,7 +10,7 @@
    c. 按优先级选择其他机房内读库，按流量权重路由
    d.选择非中心的读库，按流量权重路由
 
-<img src="./image/zebra-router-design.png" style="width:60%; hight:300px" />
+<img src="./image/zebra-router-design.png" style="width:500px; hight:200px" />
 
 ## 基本架构
 
