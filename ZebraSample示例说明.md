@@ -116,9 +116,9 @@ zkserver=localhost:2181
 ```
 
 ## 2.5 使用
-在src/test/java/com/dianping/zebra/sample目录下存在3个sample类 分别演示了如何使用spring+zebra的方式访问数据库
-GroupDataSourceSample是读写分离的示例
-ShardDataSourceSample是分库分表的示例  
-SingleDataSourceSample是单数据源示例
+在src/test/java/com/dianping/zebra/sample目录下存在3个sample类 分别演示了如何使用spring+zebra的方式访问数据库  
+GroupDataSourceSample是读写分离的示例  
+ShardDataSourceSample是分库分表的示例    
+SingleDataSourceSample是单数据源示例  
 
 
