@@ -2,6 +2,10 @@
 
 [![Build Status](https://travis-ci.org/Meituan-Dianping/Zebra.svg?branch=master)](https://travis-ci.org/Meituan-Dianping/Zebra)
 
+
+[![GitHub stars](https://img.shields.io/github/stars/Meituan-Dianping/Zebra.svg?style=social&label=Star&)](https://github.com/Meituan-Dianping/Zebra/stargazers)
+ [![GitHub forks](https://img.shields.io/github/forks/Meituan-Dianping/Zebra.svg?style=social&label=Fork&)](https://github.com/Meituan-Dianping/Zebra/fork)
+
 ## Introduction
  Zebra是一个基于JDBC API协议上开发出的高可用、高性能的数据库访问层解决方案，是美团点评内部使用的数据库访问层中间件。具有以下的功能点：
  - 配置集中管理，动态刷新
