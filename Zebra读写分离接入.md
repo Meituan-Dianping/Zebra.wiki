@@ -116,7 +116,7 @@ idc.json
 <dependency>
 <!--核心依赖：数据源-->
 	<groupId>com.dianping.zebra</groupId>
-	<artifactId>zebra-api</artifactId>
+	<artifactId>zebra-client</artifactId>
 	<version>${version}</version>
 </dependency>
 
@@ -165,7 +165,7 @@ dataSource.close();
 ```
 
 ### SpringBoot接入Zebra
-本案例介绍：springboot 1.5.9、zebra-api 2.9.1、zebra-dao 0.2.1如何进行整合。
+本案例介绍：springboot 1.5.9、zebra-client 2.9.1、zebra-dao 0.2.1如何进行整合。
 
 注意：业界ORM框架mybatis提供了mybatis-spring-boot-starter，以便于mybatis与springboot的整合。由于zebra-dao对mybatis进行了封装，这个starter已经无法起作用，因此这里并不使用。
 
@@ -194,7 +194,7 @@ pom.xml核心依赖
         </dependency>
         <dependency>
             <groupId>com.dianping.zebra</groupId>
-            <artifactId>zebra-api</artifactId>
+            <artifactId>zebra-client</artifactId>
             <version>2.9.1</version>
         </dependency>
        <dependency>

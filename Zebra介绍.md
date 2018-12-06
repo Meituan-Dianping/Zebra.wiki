@@ -5,12 +5,12 @@
 简化了读写分离、分库分表的开发工作，使得业务方在分库分库、读写分离的情况下，依然可以像操作单个库那样去操作，屏蔽底层实现的复杂性，对业务透明。提供了从读写分离到分库分表全生命周期的技术支持。
 
 # 3 Zebra有哪些产品组件，各有什么功能？
-zebra主要是以客户端的形式提供服务，客户端又细分为3个组件：zebra-api、zebra-dao、zebra-cat-client。
-- zebra-api（核心） : 除了监控外，几乎zebra所有核心功能，如读写分离、分库分表、就近路由、流量控制  
+zebra主要是以客户端的形式提供服务，客户端又细分为3个组件：zebra-client、zebra-dao、zebra-cat-client。
+- zebra-client（核心） : 除了监控外，几乎zebra所有核心功能，如读写分离、分库分表、就近路由、流量控制  
 - zebra-cat-client（可选）: 提供端到端的监控，将监控信息上报到[CAT监控平台](https://github.com/dianping/cat)    
 - zebra-dao(可选)：对mybatis的轻量级封装，兼容mybatis原有的功能，并额外提供了异步化接口、分页插件、多数据源等功能  
 
-## 3.1 zebra-api(核心依赖)
+## 3.1 zebra-client(核心依赖)
 ### 3.1.1 读写分离
 > 关于读写分离的基础知识，请参考：[zebra读写分离介绍](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra读写分离介绍)
 

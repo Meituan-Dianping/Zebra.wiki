@@ -33,7 +33,7 @@ zebra-dao具备原生mybatis或者mybatis-spring的所有功能，其用法本�
   <!--Zebra数据源相关依赖-->
   <dependency>
    <groupId>com.dianping.zebra</groupId>
-   <artifactId>zebra-api</artifactId>
+   <artifactId>zebra-client</artifactId>
   </dependency>
   <!--zebra监控-->
   <dependency>
