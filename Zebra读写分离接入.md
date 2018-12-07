@@ -3,11 +3,117 @@ GroupDataSource是Zebra提供的读写分离数据源，主要提供主从分离
 如果你还不理解读写分离的概念，请参考Zebra[读写分离介绍](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E8%AF%BB%E5%86%99%E5%88%86%E7%A6%BB%E4%BB%8B%E7%BB%8D)。
 
 # 2.准备
-## 2.1远程配置中心接入
-使用zebra的管理平台进行读写分离配置的注册，参考[zebra管理平台使用](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E7%AE%A1%E7%90%86%E5%B9%B3%E5%8F%B0%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
+## 2.1远程配置中心接入(zookeeper)
+(1)zookeeper配置文件  
+需要在项目中的src/main/resource目录下面添加zookeeper.properties文件，指定zookeeper的地址
+```
+zkserver=localhost:2181
+```
+
+(2)应用名  
+需要在项目中的src/main/resource目录下面添加app.properties文件,指定应用名
+```
+app_name=zebra_ut
+```
+
+(3)就近读取功能的机房配置
+在zookeeper中路径 /zebra/zebra-router/region/config下添加center配置(一般一个城市作为一个region, 多个机房组成1个idc)，eg.
+```
+{
+  "regions" : [
+    {"region" : "region1", "centers" : [
+      {"center":"center1","priority":2, "idcs":[
+        {"idc" : "idc1", "desc" : "机房1"},
+        {"idc" : "idc2", "desc" : "机房2"},
+        {"idc" : "idc3", "desc" : "机房3"}
+      ]},
+      {"center":"center2","priority":1,"idcs":[
+        {"idc" : "idc4", "desc" : "机房4"}
+      ]}
+    ]},
+    {"region" : "region2", "centers" : [
+      {"center":"center3","priority":1,"idcs":[
+        {"idc" : "idc5", "desc" : "机房5"},
+        {"idc" : "idc6", "desc" : "机房6"}
+      ]}
+    ]}
+  ]
+}
+```
+在zookeeper中路径 /zebra/zebra-router/idc/config 下添加idc(机房一般包含多个网段)的配置, eg.
+```
+{
+	"regions" : [
+		{"region" : "region1", "idcs" : [
+			{"idc" : "idc1", "net" : ["192.1", "192.2"], "desc" : "机房1"},
+			{"idc" : "idc2", "net" : ["192.3", "192.4"], "desc" : "机房2"},
+			{"idc" : "idc3", "net" : ["192.5"], "desc" : "机房3"},
+			{"idc" : "idc4", "net" : ["192.6"], "desc" : "机房4"}
+		]},
+		{"region" : "region2", "idcs" : [
+			{"idc" : "idc5", "net" : ["192.10", "192.11"], "desc" : "机房5"},
+			{"idc" : "idc6", "net" : ["192.20", "192.21"], "desc" : "机房6"}
+		]}
+	]
+}
+```
+
+(4)以上信息添加完成后，使用zebra的管理平台进行读写分离配置的注册，得到一个jdbcref，参考[zebra管理平台使用](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E7%AE%A1%E7%90%86%E5%B9%B3%E5%8F%B0%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)  
+
+(5)配置完成后请跳至下文 <b>3.使用说明</b> 进行后续接入  
 
 ## 2.2本地配置接入
-数据新建完毕后，在src/main/resources目录下创建数据库的配置文件(zebra抽象为jdbcRef，并根据jdbcref找到数据库相关配置，访问数据库)，文件名必须以jdbcRef.properties格式命名，例如jdbcRef="sample",那么创建sample.properties配置文件
+(1)应用名  
+同样需要在项目中的src/main/resource目录下面添加app.properties文件,指定应用名
+```
+app_name=zebra_ut
+```
+
+(2) 机房信息
+机房信息配置在本地文件中, 在src/main/resource目录下创建region目录,其中包含2个文件center.json idc.json
+center.json
+```
+{
+  "regions" : [
+    {"region" : "region1", "centers" : [
+      {"center":"center1","priority":2, "idcs":[
+        {"idc" : "idc1", "desc" : "机房1"},
+        {"idc" : "idc2", "desc" : "机房2"},
+        {"idc" : "idc3", "desc" : "机房3"}
+      ]},
+      {"center":"center2","priority":1,"idcs":[
+        {"idc" : "idc4", "desc" : "机房4"}
+      ]}
+    ]},
+    {"region" : "region2", "centers" : [
+      {"center":"center3","priority":1,"idcs":[
+        {"idc" : "idc5", "desc" : "机房5"},
+        {"idc" : "idc6", "desc" : "机房6"}
+      ]}
+    ]}
+  ]
+}
+```
+idc.json
+```
+{
+	"regions" : [
+		{"region" : "region1", "idcs" : [
+			{"idc" : "idc1", "net" : ["192.1", "192.2"], "desc" : "机房1"},
+			{"idc" : "idc2", "net" : ["192.3", "192.4"], "desc" : "机房2"},
+			{"idc" : "idc3", "net" : ["192.5"], "desc" : "机房3"},
+			{"idc" : "idc4", "net" : ["192.6"], "desc" : "机房4"}
+		]},
+		{"region" : "region2", "idcs" : [
+			{"idc" : "idc5", "net" : ["192.10", "192.11"], "desc" : "机房5"},
+			{"idc" : "idc6", "net" : ["192.20", "192.21"], "desc" : "机房6"}
+		]}
+	]
+}
+```
+
+(3)机房信息创建完成后，开始进行ds的配置  
+在src/main/resources目录下创建数据库的配置文件(zebra抽象为jdbcRef，并根据jdbcref找到数据库相关配置，访问数据库)，文件名必须以jdbcRef.properties格式命名，例如jdbcRef="sample",那么创建sample.properties配置文件
 ```
 zebra.group.sample=\
 <groupConfig>\
@@ -59,55 +165,8 @@ zebra.ds.sample-n3 = {\
   }
 ```
 
-## 2.2应用名
-在src/main/resources目录下创建app.properties作为应用名配置
-```
-app_name=zebra_ut
-```
-
-## 2.3机房信息
-在src/main/resource目录下创建region目录,其中包含2个文件center.json idc.json
-center.json
-```
-{
-  "regions" : [
-    {"region" : "region1", "centers" : [
-      {"center":"center1","priority":2, "idcs":[
-        {"idc" : "idc1", "desc" : "机房1"},
-        {"idc" : "idc2", "desc" : "机房2"},
-        {"idc" : "idc3", "desc" : "机房3"}
-      ]},
-      {"center":"center2","priority":1,"idcs":[
-        {"idc" : "idc4", "desc" : "机房4"}
-      ]}
-    ]},
-    {"region" : "region2", "centers" : [
-      {"center":"center3","priority":1,"idcs":[
-        {"idc" : "idc5", "desc" : "机房5"},
-        {"idc" : "idc6", "desc" : "机房6"}
-      ]}
-    ]}
-  ]
-}
-```
-idc.json
-```
-{
-	"regions" : [
-		{"region" : "region1", "idcs" : [
-			{"idc" : "idc1", "net" : ["192.1", "192.2"], "desc" : "机房1"},
-			{"idc" : "idc2", "net" : ["192.3", "192.4"], "desc" : "机房2"},
-			{"idc" : "idc3", "net" : ["192.5"], "desc" : "机房3"},
-			{"idc" : "idc4", "net" : ["192.6"], "desc" : "机房4"}
-		]},
-		{"region" : "region2", "idcs" : [
-			{"idc" : "idc5", "net" : ["192.10", "192.11"], "desc" : "机房5"},
-			{"idc" : "idc6", "net" : ["192.20", "192.21"], "desc" : "机房6"}
-		]}
-	]
-}
-```
-# 3.远端 
+(4)以上配置完成后,进入下文使用说明  
+ 特别注意: 使用本地的配置时，GroupDataSource的configManagerType配置需要设置为local
 
 # 3.使用说明
 ## 3.1 第一步：添加依赖
@@ -135,6 +194,7 @@ zebra目前支持的数据源有c3p0，tomcat-jdbc，druid，hikaricp, dbcp和db
     <!-- 必配。指定唯一确定数据库的key-->
     <property name="jdbcRef" value="sample" /> 
     <!-- 选配。指定底层使用的连接池类型，支持"c3p0","tomcat-jdbc","druid","hikaricp","dbcp2"和"dbcp"，推荐使用"druid"或者"dbcp2" -->
+    <property name="configManagerType" value="zookeeper" />
     <property name="poolType" value="hikaricp" /> 
     <!-- 选配。指定连接池的最小连接数，默认值是5。 -->
     <property name="minPoolSize" value="5" />
