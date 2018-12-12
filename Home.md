@@ -1,8 +1,5 @@
 # Zebra
 
-[![Build Status](https://travis-ci.org/Meituan-Dianping/Zebra.svg?branch=master)](https://travis-ci.org/Meituan-Dianping/Zebra)
-
-
 [![GitHub stars](https://img.shields.io/github/stars/Meituan-Dianping/Zebra.svg?style=social&label=Star&)](https://github.com/Meituan-Dianping/Zebra/stargazers)
  [![GitHub forks](https://img.shields.io/github/forks/Meituan-Dianping/Zebra.svg?style=social&label=Fork&)](https://github.com/Meituan-Dianping/Zebra/fork)
 
@@ -42,3 +39,4 @@
 ## Contact us
  - Mail: [zebra@sankuai.com](zebra@sankuai.com)
  - Issues : [https://github.com/Meituan-Dianping/Zebra/issues](https://github.com/Meituan-Dianping/Zebra/issues)
+ - Wechat : ![](./image/wechat.png)
