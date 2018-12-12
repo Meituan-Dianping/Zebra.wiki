@@ -39,4 +39,3 @@
 ## Contact us
  - Mail: [zebra@sankuai.com](zebra@sankuai.com)
  - Issues : [https://github.com/Meituan-Dianping/Zebra/issues](https://github.com/Meituan-Dianping/Zebra/issues)
- - Wechat : ![](./image/wechat.png)
