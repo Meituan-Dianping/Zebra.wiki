@@ -20,7 +20,7 @@
 
 #### 源码构建
 ```
-1. git clone https://github.com/dianping/zebra.git 
+1. git clone https://github.com/Meituan-Dianping/Zebra.git 
 2. cd zebra  
 3. mvn clean install -DskipTests
 ```
