@@ -40,7 +40,11 @@
   </repository>
 </repositories>
 ```
-*如果依赖始终无法下载下来，可以直接下载jar包http://unidal.org/nexus/service/local/repositories/releases/content/com/dianping/zebra/zebra-client/2.9.1
+*如果依赖始终无法下载下来，可以直接下载jar包:
+- [zebra-client-2.9.1.jar](http://unidal.org/nexus/service/local/repositories/releases/content/com/dianping/zebra/zebra-client/2.9.1/zebra-client-2.9.1.jar)
+- [zebra-cat-client-2.9.1.jar](http://unidal.org/nexus/service/local/repositories/releases/content/com/dianping/zebra/zebra-cat-client/2.9.1/zebra-cat-client-2.9.1.jar)
+- [zebra-dao-0.2.1.jar](http://unidal.org/nexus/service/local/repositories/releases/content/com/dianping/zebra/zebra-dao/0.2.1/zebra-dao-0.2.1.jar)
+
 
 #### 引入依赖
 使用Maven构建项目,需添加如下依赖  
