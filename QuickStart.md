@@ -35,9 +35,9 @@
      <url>http://repo1.maven.org/maven2</url>
   </repository>
   <repository>
-     <id>unidal.releases</id>
-     <url>http://cat.meituan.com/nexus/content/repositories/releases/</url>
-  </repository>
+      <id>unidal.releases</id>
+      <url>http://unidal.org/nexus/content/repositories/releases/</url>
+   </repository>
 </repositories>
 ```
 *如果依赖始终无法下载下来，可以直接下载jar包:
