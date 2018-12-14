@@ -40,7 +40,7 @@
   </repository>
 </repositories>
 ```
-*如果依赖始终无法下载下来，可以直接下载jar包/usr/local/sonatype-work/nexus/storage/releases/com/dianping/zebra/zebra-client/2.9.1
+*如果依赖始终无法下载下来，可以直接下载jar包http://unidal.org/nexus/service/local/repositories/releases/content/com/dianping/zebra/zebra-client/2.9.1
 
 #### 引入依赖
 使用Maven构建项目,需添加如下依赖  
