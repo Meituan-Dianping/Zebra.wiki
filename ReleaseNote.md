@@ -17,7 +17,7 @@
 ### zebra-client/zebra-cat-client 2.9.1 (20181205)  
 - [+] 增加底层连接池类型支持，新增druid, dbcp2, dbcp, hikaricp类型支持。
 - [+] 内置基于zookeeper的配置中心，并提供相应SPI接口。
-- [+] 支持本地化配置的就近路由。
+- [+] 支持就近路由。
 - [+] 增加分布式ID生成器。
 - [+] 支持binding-table和小表广播方式的join。
 - [+] 分库分表支持Insert和Replace的批量操作。
