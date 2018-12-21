@@ -20,7 +20,7 @@
 
 #### 源码构建
 ```
-1. git clone https://github.com/dianping/zebra.git 
+1. git clone https://github.com/Meituan-Dianping/Zebra.git 
 2. cd zebra  
 3. mvn clean install -DskipTests
 ```
@@ -35,11 +35,16 @@
      <url>http://repo1.maven.org/maven2</url>
   </repository>
   <repository>
-     <id>unidal.releases</id>
-     <url>http://cat.meituan.com/nexus/content/repositories/releases/</url>
-  </repository>
+      <id>unidal.releases</id>
+      <url>http://unidal.org/nexus/content/repositories/releases/</url>
+   </repository>
 </repositories>
 ```
+*如果依赖始终无法下载下来，可以直接下载jar包:
+- [zebra-client-2.9.1.jar](http://unidal.org/nexus/service/local/repositories/releases/content/com/dianping/zebra/zebra-client/2.9.1/zebra-client-2.9.1.jar)
+- [zebra-cat-client-2.9.1.jar](http://unidal.org/nexus/service/local/repositories/releases/content/com/dianping/zebra/zebra-cat-client/2.9.1/zebra-cat-client-2.9.1.jar)
+- [zebra-dao-0.2.1.jar](http://unidal.org/nexus/service/local/repositories/releases/content/com/dianping/zebra/zebra-dao/0.2.1/zebra-dao-0.2.1.jar)
+
 
 #### 引入依赖
 使用Maven构建项目,需添加如下依赖  
