@@ -129,6 +129,8 @@ Zebra对于配置中心和监控部分提供可扩展的Spi接口:[ZebraSpi扩�
 2. mvn clean package -DskipTests
 ```
 打包完成后将打好的war包放入tomcat的webapps目录下 启动tomcat
+如果tomcat启动后跳转空白页或tomcat默认页面 可以编辑${tomcat安装目录}/config/server.xml在</Host>标签前添加配置
+<Context path="/" docBase="zebra-admin-web.war" debug="0" privileged="true" reloadable="true"/>
 
 
 ## 2.demo及管理平台使用
