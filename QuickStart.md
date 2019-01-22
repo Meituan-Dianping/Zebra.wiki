@@ -26,7 +26,7 @@
 ```
 
 依赖下载失败 可以尝试配置这个公有云的仓库地址到本地Maven配置（一般为~/.m2/settings.xml)，理论上不需要配置即可，可以参考zebra的pom.xml配置：
-```
+```xml
 <repositories>
   <repository>
      <id>central</id>
@@ -49,7 +49,7 @@
 #### 引入依赖
 使用Maven构建项目,需添加如下依赖  
 依赖稳定版本请参考[Zebra版本更新记录](https://github.com/Meituan-Dianping/Zebra/wiki/ReleaseNote)
-```
+```xml
 <!--核心依赖：数据源-->
 <dependency>
 	<groupId>com.dianping.zebra</groupId>
@@ -97,7 +97,7 @@ Zebra对于配置中心和监控部分提供可扩展的Spi接口:[ZebraSpi扩�
 
 #### tomcat参数调整
 修改中文乱码: tomcat conf 目录下 server.xml
-```
+```xml
 <Connector port="8080" protocol="HTTP/1.1"
            URIEncoding="utf-8"    connectionTimeout="20000"
                redirectPort="8443" />  
@@ -130,7 +130,9 @@ Zebra对于配置中心和监控部分提供可扩展的Spi接口:[ZebraSpi扩�
 ```
 打包完成后将打好的war包放入tomcat的webapps目录下 启动tomcat
 如果tomcat启动后跳转空白页或tomcat默认页面 可以编辑${tomcat安装目录}/config/server.xml在</Host>标签前添加配置
+```xml
 <Context path="/" docBase="zebra-admin-web.war" debug="0" privileged="true" reloadable="true"/>
+```
 
 
 ## 2.demo及管理平台使用
