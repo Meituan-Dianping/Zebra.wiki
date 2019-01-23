@@ -19,6 +19,7 @@
 - [如何选择合适的分表键、路由规则、分片数](https://github.com/Meituan-Dianping/Zebra/wiki/%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%E5%90%88%E9%80%82%E7%9A%84%E5%88%86%E8%A1%A8%E9%94%AE%EF%BC%8C%E8%B7%AF%E7%94%B1%E8%A7%84%E5%88%99%E5%8F%8A%E5%88%86%E7%89%87%E6%95%B0)
 - [分库分表规则原理及自定义配置](https://github.com/Meituan-Dianping/Zebra/wiki/%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E8%A7%84%E5%88%99%E5%8E%9F%E7%90%86%E5%8F%8A%E8%87%AA%E5%AE%9A%E4%B9%89%E9%85%8D%E7%BD%AE)
 - [基于Range的分片方式](https://github.com/Meituan-Dianping/Zebra/wiki/%E5%9F%BA%E4%BA%8ERange%E7%9A%84%E5%88%86%E7%89%87%E6%96%B9%E5%BC%8F)
+- [zebra分库分表api介绍](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8api%E4%BB%8B%E7%BB%8D)
 
 ### zebra-dao
 - [zebra-dao接入指南](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra-dao%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)
