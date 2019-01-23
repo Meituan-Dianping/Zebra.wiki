@@ -82,7 +82,7 @@ zebra分库分表规则目前支持平台配置或本地配置。但不管是那
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <router-rule>  
-  <table-shard-rule table="db_users" global="false" generatedPK="uid">    
+  <table-shard-rule table="db_users">    
     <shard-dimension dbRule="#uid#%8" dbIndexes="user_db[0-7]" tbRule="(#uid#.intdiv(8))%16" tbSuffix="alldb:[0,127]" isMaster="true">    
     </shard-dimension>  
   </table-shard-rule>
@@ -95,10 +95,6 @@ zebra分库分表规则目前支持平台配置或本地配置。但不管是那
 &ensp;&ensp;**table-shard-rule**: 每个table-shard-rule表示一个表的分库分表规则。
 
 - **table**属性表示逻辑表名（user_db就是在SQL中将要使用的表名）的分表配置
-
-- **global**用于指定该表是小表，主要用于Join中的小表广播（后面会详细介绍），默认填false；
-
-- **generatedPK**并不是分表的表主键，而是一个字段要求必须在全表内是唯一并带有唯一索引，上面例子中是uid，generatePK主要用于辅维度同步（如果没有辅维度的同步服务，这个字段没有特殊要求）。可以配置多个字段，形如a+b+c。zebra从主维度到辅维度的同步是通过zebra同步任务来进行的，zebra同步任务是根据puma拉取的主维度的binlog来判断数据是否发生改变，当主维度上有数据产生变化时，puma将binlog发送给zebra同步任务，同步任务对binlog进行处理后生成sql对辅维度进行dml操作，如果dml是insert语句且产生了唯一键冲突，或dml是update或delete语句，此时同步任务会根据配置的generatedPK对辅维度进行更新操作（即生成sql为update xxx set xxx where uid=?）。
 
 **shard-dimension**: 分库分表维度，每个维度中配置一个按某些字段（shardkey）进行分表的规则。每个表的规则可以有多个维度规则，该例中仅有单维度。
 
@@ -127,13 +123,7 @@ user_db[0-7]         user_db0,user_db1,user_db2,user_db3,user_db4,user_db5,user_
 
 **注意**
 
-1.是否需要辅助维度同步的尽量在上线前考虑清楚，提前通知我们，原则上不支持中间添加维度。因为辅助维度是通过binlog同步的方式实现的，mysql实例上会定期清空binlog，当磁盘空间不足时binlog也会被清除，因此尽量在上线前决定是否使用辅维度。若中途添加则历史数据需自行处理。
-
-2.generatedPK必须要是一个带有唯一索引的全局唯一键，没有的请添加。原因见generatedPK用途。同步任务设计中binlog根据特殊需求是允许被重复读取的，如果没有唯一索引意味着数据可能会产生重复。
-
-3.主维度和辅助维度尽量不要放在同一个数据库集群上。在同一个实例上puma在读取binlog的时候会读取多份，然后过滤，效率低下。而且在数据迁移时会对主维度读写造成压力。
-
-4.如果是在平台上配置，为了防止业务误操作带来的影响，分库分表规则修改后需要重启应用机器才会生效。
+1.如果是在平台上配置，为了防止业务误操作带来的影响，分库分表规则修改后需要重启应用机器才会生效。
 
 ## 4.2 分库分表路由的基本原理
 ShardDataSource在启动时会解析物理库索引(dbIndexes)和表名后缀(tbSuffix)，然后生成一个库和表的链表。比如在上面的例子中，解析welife[0-7]会得到welife0、welife1、......、welife7共8个分库的JdbcRef(如果使用本地配置，配置里应是dataSourcePool里的key)。对于alldb[0,127]，是指在8个分库中每个库都有16张分表，分表后缀递增。所以解析完库和表的配置后可以得到这样一个链表：
