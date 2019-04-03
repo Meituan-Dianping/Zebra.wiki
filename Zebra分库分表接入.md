@@ -75,7 +75,7 @@ rulename需要先在管理平台创建好才可使用
 ```xml
 <bean id="zebraDS" class="com.dianping.zebra.shard.jdbc.ShardDataSource" init-method="init">
 	<property name="ruleName" value="${ruleName}" />
-	<property name="routerType" value="zookeeper" />
+	<property name="configManagerType" value="zookeeper" />
 	<property name="parallelCorePoolSize" value="16" />
 	<property name="parallelMaxPoolSize" value="32" />
 	<property name="parallelWorkQueueSize" value="500" />
