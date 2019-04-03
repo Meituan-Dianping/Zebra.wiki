@@ -24,9 +24,9 @@
 <dependencies>
 ```
 ## 3.2 增加数据源配置
-**添加Spring配置**
-
-a.主要配置分库的DataSource。
+**添加Spring配置**  
+**local模式**  
+a.配置分库的DataSource。
 下面的例子，定义好所有的分库后，最后使用ShardDataSource把以上所有定义的DataSource串起来。
 ```
 <bean id="zebraDs0" class="com.dianping.zebra.group.jdbc.GroupDataSource" init-method="init" destroy-method="close">    
@@ -68,6 +68,19 @@ b.分表规则配置(spring/shard/router-local-rule.xml)
     </shard-dimension>  
   </table-shard-rule>
 </router-rule>
+```
+
+**zookeeper模式**  
+rulename需要先在管理平台创建好才可使用
+```
+       <bean id="zebraDS" class="com.dianping.zebra.shard.jdbc.ShardDataSource" init-method="init">
+		<property name="ruleName" value="${ruleName}" />
+		<property name="routerType" value="zookeeper" />
+		<property name="parallelCorePoolSize" value="16" />
+		<property name="parallelMaxPoolSize" value="32" />
+		<property name="parallelWorkQueueSize" value="500" />
+		<property name="parallelExecuteTimeOut" value="3000" />
+	</bean>
 ```
 ## 3.3 增加监控配置
 这个类似GroupDataSource的监控配置部分，参考[Zebra读写分离接入指南](https://github.com/Meituan-Dianping/Zebra/wiki/Zebra%E8%AF%BB%E5%86%99%E5%88%86%E7%A6%BB%E6%8E%A5%E5%85%A5)
