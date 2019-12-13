@@ -62,7 +62,7 @@ public class DataSourceConfig {
 		return ssfb;
 	}
 
-        //配置zebra的扫描器
+        //配置zebra的Scanner
 	@Bean
 	public ZebraMapperScannerConfigurer mapperScannerConfigurer() throws IOException {
 		ZebraMapperScannerConfigurer configurer = new ZebraMapperScannerConfigurer();
