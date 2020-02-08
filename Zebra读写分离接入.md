@@ -70,7 +70,8 @@ app_name=zebra_ut
 ```
 
 (2) 机房信息
-机房信息配置在本地文件中, 在src/main/resource目录下创建region目录,其中包含2个文件center.json idc.json
+机房信息配置在本地文件中, 在src/main/resource目录下创建region目录,其中包含2个文件：center.json和idc.json
+
 center.json
 ```
 {
