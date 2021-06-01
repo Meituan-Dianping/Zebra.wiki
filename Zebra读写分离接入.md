@@ -116,54 +116,36 @@ idc.json
 (3)机房信息创建完成后，开始进行ds的配置  
 在src/main/resources目录下创建数据库的配置文件(zebra抽象为jdbcRef，并根据jdbcref找到数据库相关配置，访问数据库)，文件名必须以jdbcRef.properties格式命名，例如jdbcRef="sample",那么创建sample.properties配置文件
 ```
-zebra.group.sample=\
-<groupConfig>\
-    <singleConfig>\
-        <name>sample-n1</name>\
-        <writeWeight>1</writeWeight>\
-        <readWeight>1</readWeight>\
-    </singleConfig>\
-    <singleConfig>\
-        <name>sample-n2</name>\
-        <writeWeight>-1</writeWeight>\
-        <readWeight>1</readWeight>\
-    </singleConfig>\
-    <singleConfig>\
-        <name>sample-n3</name>\
-        <writeWeight>-1</writeWeight>\
-        <readWeight>1</readWeight>\
-    </singleConfig>\
-</groupConfig>
+zebra.group.sample=<groupConfig>\
+  <singleConfig>\
+  <name>sample-n1</name>\
+  <writeWeight>0</writeWeight>\
+  <readWeight>-1</readWeight>\
+  </singleConfig>\
+  <singleConfig>\
+  <name>sample-n2</name>\
+  <writeWeight>-1</writeWeight>\
+  <readWeight>1</readWeight>\
+  </singleConfig>\
+  </groupConfig>
 
-#zebra.ds.sample-n1
-zebra.ds.sample-n1={\
-  "active" : "true",\
-  "url" : "jdbc:mysql://127.0.0.1:3306/sample?characterEncoding=UTF8&socketTimeout=60000",\
-  "username" : "root",\
-  "password" : "123456",\
-  "driverClass":"com.mysql.jdbc.Driver",\
-  "properties" : "idleConnectionTestPeriod=80&acquireRetryAttempts=50&acquireRetryDelay=300&maxStatements=1"\
-  }
+zebra.ds.sample-n1=<dsConfig>\
+  <url>jdbc:mysql://127.0.0.1:3306/sample?characterEncoding=UTF8&amp;socketTimeout=60000</url>\
+  <driverClass>com.mysql.jdbc.Driver</driverClass>\
+  <active>true</active>\
+  <username>root</username>\
+  <properties>idleConnectionTestPeriod=80&amp;acquireRetryAttempts=50&amp;acquireRetryDelay=300&amp;maxStatements=1</properties>\
+  <password>123456</password>\
+  </dsConfig>
 
-#zebra.ds.sample-n2
-zebra.ds.sample-n2={\
-  "active" : "true",\
-  "url" : "jdbc:mysql://127.0.0.1:3306/sample?characterEncoding=UTF8&socketTimeout=60000",\
-  "username" : "root",\
-  "password" : "123456",\
-  "driverClass":"com.mysql.jdbc.Driver",\
-  "properties" : "idleConnectionTestPeriod=80&acquireRetryAttempts=50&acquireRetryDelay=300&maxStatements=1"\
-  }
-
-#zebra.ds.sample-n3
-zebra.ds.sample-n3 = {\
-  "active" : "true",\
-  "url" : "jdbc:mysql://127.0.0.1:3306/sample?characterEncoding=UTF8&socketTimeout=60000",\
-  "username" : "root",\
-  "password" : "123456",\
-  "driverClass":"com.mysql.jdbc.Driver",\
-  "properties" : "idleConnectionTestPeriod=80&acquireRetryAttempts=50&acquireRetryDelay=300&maxStatements=1"\
-  }
+zebra.ds.sample-n2=<dsConfig>\
+  <url>jdbc:mysql://127.0.0.1:3306/sample?characterEncoding=UTF8&amp;socketTimeout=60000</url>\
+  <driverClass>com.mysql.jdbc.Driver</driverClass>\
+  <active>true</active>\
+  <username>root</username>\
+  <properties>idleConnectionTestPeriod=80&amp;acquireRetryAttempts=50&amp;acquireRetryDelay=300&amp;maxStatements=1</properties>\
+  <password>123456</password>\
+  </dsConfig>
 ```
 
 (4)以上配置完成后,进入下文使用说明  
